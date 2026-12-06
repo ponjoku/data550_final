@@ -14,6 +14,16 @@ output/figure_one.png: code/02_figure_one.R data/clean_data.rds
 .PHONY: install
 install:
 	Rscript -e "renv::restore(prompt = FALSE)"
+
+# Run the report in Docker (Mac/Linux)
+.PHONY: docker-run
+docker-run:
+	docker run --platform linux/amd64 -v "$$(pwd)/report":/project_2/report ponjoku/data550_final
+
+# Run the report in Docker (Windows, Git Bash)
+.PHONY: docker-run-windows
+docker-run-windows:
+	docker run --platform linux/amd64 -v "/$$(pwd)/report":/project_2/report ponjoku/data550_final
 	
 .PHONY: clean
 clean:

@@ -15,8 +15,8 @@ between February and August 2018.
 
 1. Clone this repository
 2. Move into project_2 directory 
-2. Run make install in the terminal
-3. Build the report: run make project_2.html in the terminal 
+3. Run make install in the terminal
+4. Build the report: run make project_2.html in the terminal 
 
 This runs every step in order and produces `project_2.html` in the project folder.
 
@@ -41,6 +41,10 @@ run - make clean
 
 | `output/` | Folder for the generated table and figure |
 
+| `Dockerfile` | Builds the Docker image used to create the report |
+
+| `report/` | Empty folder where the Docker version saves the compiled report |
+
 ## Code for the required table
 
 Table 1 is created in **`code/01_table_one.R`** using `gtsummary::tbl_summary()`. 
@@ -52,5 +56,27 @@ Figure 1 is created in **`code/02_figure_one.R`** using `ggplot2`.
 The script saves the figure to `output/figure_one.png`, and the report includes 
 it with `knitr::include_graphics()`.
 
+## Building the Docker image
+
+From the project folder, run:
+
+    docker build --platform linux/amd64 -t ponjoku/data550_final .
+
+## Docker image
+
+The image is available on DockerHub: https://hub.docker.com/r/ponjoku/data550_final
+
+## Running the automated report
+
+From the project folder, run:
+
+- Mac/Linux: `make docker-run`
+
+- Windows (Git Bash): `make docker-run-windows`
+**Windows users:** if `make install` fails with "Cannot create temporary file in C:\WINDOWS\",
+run `export TMPDIR="$LOCALAPPDATA/Temp"` in Git Bash first, or use the Docker version below.
+
+This pulls the image from DockerHub (no build needed), runs it, and saves the compiled
+report to `report/project_2.html`.
 
 
