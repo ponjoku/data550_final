@@ -79,4 +79,28 @@ run `export TMPDIR="$LOCALAPPDATA/Temp"` in Git Bash first, or use the Docker ve
 This pulls the image from DockerHub (no build needed), runs it, and saves the compiled
 report to `report/project_2.html`.
 
+## Troubleshooting
+
+### R Version Compatibility
+
+This project was configured using R version 4.5.3. We recommend using the same R version to ensure compatibility with the packages specified in `renv.lock`.
+
+If you encounter package installation errors when running `make install`:
+
+- Check your R version using `R.version.string`.
+- Ensure that your R version matches the version specified in `renv.lock`.
+- Check whether the required system dependencies are installed.
+- Run `renv::status()` to identify package synchronization issues.
+
+Newer versions of R may encounter compatibility issues with some package versions recorded in the lockfile.
+
+### Testing and Reproducibility
+
+The report was successfully compiled under the following scenarios:
+
+- Original dataset (513 observations).
+- Modified dataset retaining 80% of the original observations (410 observations).
+- Customized report using the female configuration.
+
+These tests were performed locally without modifying the original dataset or the lockfile.
 
