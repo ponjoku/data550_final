@@ -93,3 +93,11 @@ If you encounter package installation errors when running `make install`:
 - Run `renv::status()` to identify package synchronization issues.
 
 Newer versions of R may encounter compatibility issues with some package versions recorded in the lockfile.
+
+**Use Docker (recommended).** The Docker image already includes R 4.5.3 and all required packages,
+   so your local R version does not matter. Run `make docker-run` (Mac/Linux) or
+   `make docker-run-windows` (Windows).
+   
+   
+   
+   
