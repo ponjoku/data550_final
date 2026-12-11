@@ -93,14 +93,3 @@ If you encounter package installation errors when running `make install`:
 - Run `renv::status()` to identify package synchronization issues.
 
 Newer versions of R may encounter compatibility issues with some package versions recorded in the lockfile.
-
-### Testing and Reproducibility
-
-The report was successfully compiled under the following scenarios:
-
-- Original dataset (513 observations).
-- Modified dataset retaining 80% of the original observations (410 observations).
-- Customized report using the female configuration.
-
-These tests were performed locally without modifying the original dataset or the lockfile.
-
